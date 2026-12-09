@@ -1,22 +1,27 @@
-def welcome():
-    print("Welcome to day 3 of pyhton learning")
+# Python List Practice
 
-welcome()
-def add(a,b):
-    return a+b
-answer=add(3,4)    
-print(answer+5)
+students = ["Rahul", "Amit", "Priya", "Neha"]
 
-def number(n):
-    if n%2 == 0:
-        return("even")
-    else:
-        return("odd")
-ans=number(4)
-print(ans)
+# Display students
+print("Students:", students)
 
-import math
+# Add a student
+students.append("Karan")
+print("After adding:", students)
 
-print(math.sqrt(25))
-print(math.factorial(3))
-print(math.pi)
+# Remove a student
+students.remove("Amit")
+print("After removing:", students)
+
+# Sort the list
+students.sort()
+print("Sorted list:", students)
+
+# Count students
+print("Total students:", len(students))
+
+# Search for a student
+if "Priya" in students:
+    print("Priya is present")
+else:
+    print("Priya is absent")
