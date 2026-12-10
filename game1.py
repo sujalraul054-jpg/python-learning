@@ -2,7 +2,11 @@ import random
 number = random.randint(1,10)
 attempts = 0
 while attempts<5:
-    guess = int(input("Enter a Number for a guess between 1 to 10: "))
+    try:
+        guess = int(input("Enter a Number for a guess between 1 to 10: "))
+    except ValueError:
+        print("please enter a valid number.")
+        continue
     attempts += 1
     if guess == number:
         print("Good job, you guessed it correct")
