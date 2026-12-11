@@ -1,3 +1,6 @@
+import csv
+import pandas as pd
+import matplotlib.pyplot as plt
 students = {
     "Rahul": [78, 85, 90],
     "Aman": [65, 72, 80],
@@ -9,9 +12,9 @@ for name, marks in students.items():
     total = sum(marks)
     average = total / len(marks)
 
-    print(name)
-    print("Total:", total)
-    print("Average:", average)
+    # print(name)
+    # print("Total:", total)
+    # print("Average:", average)
     
     percentage = (total / 300) * 100
 
@@ -23,9 +26,9 @@ for name, marks in students.items():
         grade = "C"
     else:
         grade = "D"
-    print("Percentage:", percentage)
-    print("Grade:", grade)
-    print("----------------")
+    # print("Percentage:", percentage)
+    # print("Grade:", grade)
+    # print("----------------")
     results.append({
             "name": name,
             "total": total,
@@ -35,8 +38,8 @@ for name, marks in students.items():
 topper = max(students, key=lambda name: sum(students[name]))
 
 
-print("Topper:", topper)
-print("Topper's marks:", sum(students[topper]))
+# print("Topper:", topper)
+# print("Topper's marks:", sum(students[topper]))
 total_marks = 0
 total_students = len(students)
 
@@ -45,6 +48,42 @@ for marks in students.values():
 
 class_average = total_marks / (total_students * 3)
 
-print("\nClass Average:", class_average)
-print("\n--- Saved Student Records ---")
-print(results)
+# print("\nClass Average:", class_average)
+# print("\n--- Saved Student Records ---")
+# print(results)
+with open("student_results.csv", "w", newline="") as file:
+    writer = csv.DictWriter(
+        file,
+        fieldnames=["name", "total", "average", "grade"]
+    )
+
+    writer.writeheader()
+    writer.writerows(results)
+
+print("Student records saved successfully!")
+df = pd.read_csv("student_results.csv")
+
+print("\n--- Data Analysis ---")
+print(df.round(2))
+
+print("\nAverage Marks:", round(df["average"].mean(),2))
+print("Highest Marks:", df["total"].max())
+print("Lowest Marks:", df["total"].min())
+#chart1
+plt.figure()
+plt.bar(df["name"], df["total"])
+for i, value in enumerate(df["total"]):
+    plt.text(i, value, str(value), ha="center")
+plt.title("Student Performance")
+plt.xlabel("Students")
+plt.ylabel("Total Marks")
+#chart2
+plt.figure()
+plt.bar(df["name"], df["average"])
+for i, value in enumerate(df["average"]):
+    plt.text(i, value, str(round(value,2)), ha="center")
+plt.title("Student Average Marks")
+plt.xlabel("Students")
+plt.ylabel("Average Marks")
+
+plt.show()
