@@ -62,13 +62,28 @@ with open("student_results.csv", "w", newline="") as file:
 
 print("Student records saved successfully!")
 df = pd.read_csv("student_results.csv")
-
+print("\n--- First 5 Records ---")
+print(df.head())
+print("\n--- Dataset Information ---")
+df.info()
+print("\n--- Summary ---")
+print(df.describe())
+print("\n--- Null Values ---")
+print(df.isnull().sum())
 print("\n--- Data Analysis ---")
 print(df.round(2))
-
+print("Duplicated rows: ",df.duplicated().sum())
+print(df["grade"].unique())
+print(df["grade"].value_counts())
+print(df.groupby("grade")["total"].mean())
+print("\n--- Students Ranked BY Total Marks ---")
+ranked = df.sort_values(by="total",ascending=False)
+print(ranked[["name","total","average","grade"]].round(2).to_string(index=False))
 print("\nAverage Marks:", round(df["average"].mean(),2))
 print("Highest Marks:", df["total"].max())
 print("Lowest Marks:", df["total"].min())
+
+print(df[df["total"]>250])
 #chart1
 plt.figure()
 plt.bar(df["name"], df["total"])
