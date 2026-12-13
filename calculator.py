@@ -49,7 +49,7 @@ while True:
         elif choice == "4":
             print("Result:", divide(num1, num2))
 
-        # YOUR TASK: Add power and remainder here
+  
 
     except ValueError:
         print("Please enter valid numbers!")
